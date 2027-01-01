@@ -106,7 +106,7 @@ React → `api` in `lib.js` → HTTPS REST → service rules → PostgreSQL; obj
 - Mock: API, log out, nutrition values and recipe costs (unverified). Step sync and coach removed.
 - Known: loss goal range can invert near the healthy minimum; repeated CSS rules need merging; `trend()` and Home wording still assume weekly (verify).
 - Definition of done: 360 to 430px, keyboard never hides fields, safe areas, loading/empty/error states, lb and ft everywhere, tracking-only and underweight tested, no console errors.
-- Deployment: Vercel serves the Vite SPA with `vercel.json`; the web manifest and service worker provide installability and offline app-shell fallback. The service worker checks for new builds on launch, every minute, and when the app returns to the foreground, then activates updates and reloads an already-open app automatically.
+- Deployment: Vercel serves the Vite SPA with `vercel.json`; the web manifest and service worker provide installability and offline app-shell fallback. The app checks for new builds on launch, every minute, and when it returns to the foreground, then reloads an already-open app when deployed asset hashes change. New deployments require the GitHub repository to be connected to the Vercel project.
 
 ## 10. Changelog
 - v1–v13: setup flow, design system, 3D figure, workouts, recipes, nutrition samples, sheets.
@@ -115,7 +115,7 @@ React → `api` in `lib.js` → HTTPS REST → service rules → PostgreSQL; obj
 - v32–v33: time wheels and switch, log out and reset data, pink and matcha.
 - v34: planned color and mode split.
 - v35: split built (App, Settings, CSS), Light and Dark for every color, lighter matcha, favorite rows fixed as single cards.
-- v36: added Vercel SPA routing, installable PWA metadata, offline shell caching, and automatic service-worker updates.
+- v36: added Vercel SPA routing, installable PWA metadata, offline shell caching, and automatic PWA updates after new builds.
 
 ## Next step
 Visual test all 3 colors in Light and Dark at 360 to 430px; favorites during onboarding; audit onboarding inputs against targets and plan.
